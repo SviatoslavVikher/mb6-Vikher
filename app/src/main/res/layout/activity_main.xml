@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    tools:context="com.example.android.droidcafeinput.MainActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorPrimary"
+            app:popupTheme="@style/ThemeOverlay.AppCompat.Light"/>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Основний контент -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingBottom="80dp">
+
+            <!-- Логотип -->
+            <ImageView
+                android:id="@+id/logo_image"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:src="@drawable/ic_launcher_foreground"
+                android:layout_marginBottom="24dp"
+                android:contentDescription="Логотип DroidCafe"/>
+
+            <!-- Привітальний текст -->
+            <TextView
+                android:id="@+id/welcome_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ласкаво просимо до DroidCafe!"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="24dp"
+                android:textColor="@android:color/black"
+                android:gravity="center"/>
+
+            <!-- Кнопки замовлення -->
+            <Button
+                android:id="@+id/btn_donut"
+                android:layout_width="220dp"
+                android:layout_height="wrap_content"
+                android:text="Пончик"
+                android:onClick="showDonutOrder"
+                android:layout_marginBottom="16dp"
+                android:backgroundTint="@android:color/holo_orange_light"
+                android:textColor="@android:color/white"/>
+
+            <Button
+                android:id="@+id/btn_icecream"
+                android:layout_width="220dp"
+                android:layout_height="wrap_content"
+                android:text="Морозиво"
+                android:onClick="showIceCreamOrder"
+                android:layout_marginBottom="16dp"
+                android:backgroundTint="@android:color/holo_blue_light"
+                android:textColor="@android:color/white"/>
+
+            <Button
+                android:id="@+id/btn_froyo"
+                android:layout_width="220dp"
+                android:layout_height="wrap_content"
+                android:text="Фруктовий йогурт"
+                android:onClick="showFroyoOrder"
+                android:layout_marginBottom="32dp"
+                android:backgroundTint="@android:color/holo_purple"
+                android:textColor="@android:color/white"/>
+
+            <!-- Кнопка Оповіщення по центру -->
+            <Button
+                android:id="@+id/btn_alert"
+                android:layout_width="222dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="16dp"
+                android:backgroundTint="@android:color/holo_red_light"
+                android:onClick="onClickShowAlert"
+                android:text="alert"
+                android:textColor="@android:color/white" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Плаваюча кнопка для вибору дати -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:onClick="showDatePicker"
+        android:contentDescription="Вибір дати"
+        app:srcCompat="@android:drawable/ic_menu_my_calendar"
+        app:tint="@android:color/white"
+        app:backgroundTint="@android:color/holo_purple"/>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
